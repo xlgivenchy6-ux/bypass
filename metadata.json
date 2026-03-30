@@ -1,0 +1,5 @@
+{
+  "name": "Bypass.com",
+  "description": "Terminal Hacker themed React application with a proxy search, real-time chatroom, and agent registry.",
+  "requestFramePermissions": []
+}

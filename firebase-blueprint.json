@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "Message": {
+      "title": "Message",
+      "description": "A chat message in the deep web chatroom.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The message content."
+        },
+        "handle": {
+          "type": "string",
+          "description": "The randomly generated hacker handle."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the message was sent."
+        },
+        "uid": {
+          "type": "string",
+          "description": "The anonymous user ID of the sender."
+        }
+      },
+      "required": ["text", "handle", "timestamp", "uid"]
+    },
+    "Agent": {
+      "title": "Agent",
+      "description": "A public profile for a fictional agent.",
+      "type": "object",
+      "properties": {
+        "codename": {
+          "type": "string",
+          "description": "The agent's codename."
+        },
+        "specialty": {
+          "type": "string",
+          "description": "The agent's area of expertise."
+        },
+        "bio": {
+          "type": "string",
+          "description": "The agent's background story."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "MIA", "KIA", "Retired"],
+          "description": "The agent's current status."
+        },
+        "validations": {
+          "type": "number",
+          "description": "The number of upvotes/validations."
+        },
+        "uid": {
+          "type": "string",
+          "description": "The anonymous user ID of the creator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the profile was created."
+        }
+      },
+      "required": ["codename", "specialty", "bio", "status", "validations", "uid", "createdAt"]
+    },
+    "Validation": {
+      "title": "Validation",
+      "description": "A record of an agent profile validation (upvote).",
+      "type": "object",
+      "properties": {
+        "agentId": {
+          "type": "string",
+          "description": "The ID of the validated agent."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who validated."
+        }
+      },
+      "required": ["agentId", "userId"]
+    }
+  },
+  "firestore": {
+    "/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/Message"
+      },
+      "description": "Stores all chat messages."
+    },
+    "/agents/{agentId}": {
+      "schema": {
+        "$ref": "#/entities/Agent"
+      },
+      "description": "Stores all agent profiles."
+    },
+    "/validations/{validationId}": {
+      "schema": {
+        "$ref": "#/entities/Validation"
+      },
+      "description": "Stores records of who validated which agent to prevent duplicate votes."
+    }
+  }
+}
